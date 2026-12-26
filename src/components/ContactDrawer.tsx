@@ -106,15 +106,14 @@ export function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
           </div>
 
           <div className='mt-8'>
-            <p className='font-mono text-xs text-coral'>04 / say hello</p>
+            <p className='font-mono text-xs text-coral'>03 / say hello</p>
             <h2
               id='contact-drawer-title'
               className='mt-2 font-display text-2xl font-bold tracking-[-0.03em] text-fg lowercase'>
-              start a conversation.
+              say hello.
             </h2>
             <p className='mt-2 text-sm leading-relaxed text-fg-secondary'>
-              tell us what you&apos;re building, your timeline, and where we can
-              help. we reply within one business day.
+              send a quick note here or email directly.
             </p>
           </div>
 
@@ -149,8 +148,7 @@ export function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                 <span className='font-mono text-xs'>note received</span>
               </div>
               <p className='mt-2 text-sm leading-relaxed text-fg'>
-                thanks for reaching out. we&apos;ll read your note and get back to
-                you soon.
+                got it — thanks. we&apos;ll reply soon.
               </p>
               <button
                 type='button'
@@ -188,7 +186,7 @@ export function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                   maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder='alex rivera'
+                  placeholder='your name'
                   className='mt-1.5 w-full rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-muted/60 focus:border-coral focus:outline-none'
                 />
               </div>
@@ -207,7 +205,7 @@ export function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                   maxLength={160}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder='alex@company.com'
+                  placeholder='you@domain.com'
                   className='mt-1.5 w-full rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-muted/60 focus:border-coral focus:outline-none'
                 />
               </div>
@@ -216,7 +214,7 @@ export function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                 <label
                   htmlFor='contact-message'
                   className='block font-mono text-xs text-fg-muted'>
-                  what are we building?
+                  message
                 </label>
                 <textarea
                   id='contact-message'
@@ -226,7 +224,7 @@ export function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                   maxLength={2000}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder='a short brief, timeline, or link to what exists today...'
+                  placeholder="what's on your mind?"
                   className='mt-1.5 w-full resize-none rounded-xl border border-line bg-elevated px-3.5 py-2.5 text-sm text-fg placeholder:text-fg-muted/60 focus:border-coral focus:outline-none'
                 />
               </div>

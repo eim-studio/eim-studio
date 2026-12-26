@@ -7,17 +7,11 @@ export interface WorkItem {
   summary: string;
   metrics: string;
   stack: string[];
+  logoDark: string;
+  logoLight: string;
+  logoLightPadded?: boolean;
   href?: string;
-  repoUrl?: string;
-}
-
-export interface LabItem {
-  id: string;
-  title: string;
-  status: "shipped" | "oss" | "prototype";
-  summary: string;
-  tech: string;
-  href?: string;
+  hrefLabel?: string;
 }
 
 export const studio = {
@@ -27,18 +21,17 @@ export const studio = {
   founded: "est. 2026",
   email: "hello@eim.studio",
   github: "https://github.com/eim-studio",
-  availability: "available for select projects",
+  availability: "open to select projects",
   hero: {
     headlineLine1: "small, sharp software",
     headlineLine2: "built with care.",
     description:
-      "an independent studio crafting fast web apps, developer tools, and calm interfaces — designed and engineered from first principles.",
+      "independent software studio in seattle making fast web apps, native ios tools, and quiet interfaces.",
     metaLeft: "software · interfaces · small tools",
   },
   nav: [
     { index: "01", label: "work", href: "#work" },
-    { index: "02", label: "labs", href: "#labs" },
-    { index: "03", label: "about", href: "#about" },
+    { index: "02", label: "about", href: "#about" },
   ],
   work: [
     {
@@ -46,108 +39,77 @@ export const studio = {
       index: "01",
       title: "walty",
       year: "2026",
-      category: "ios · sports analytics",
+      category: "ios · hockey",
       summary:
-        "native swiftui pwhl tracker and deep analytics companion for ios, backed by a cached, hardened vercel typescript api with 2,500-season monte carlo playoff odds, shot charts, and on-device apple intelligence insights.",
-      metrics: "ios + fluid compute api",
+        "native ios app for following the pwhl. live scores, shot charts, and playoff odds backed by a custom typescript api.",
+      metrics: "ios + api",
       stack: ["swiftui", "swift charts", "typescript", "vercel"],
-      repoUrl: "https://github.com/ethanimooney/walty",
+      logoDark: "/logos/walty-dark.svg",
+      logoLight: "/logos/walty-light.svg",
+      logoLightPadded: true,
+      href: "https://walty.hockey",
+      hrefLabel: "walty.hockey",
     },
     {
       id: "kitcrate",
       index: "02",
       title: "kitcrate",
       year: "2026",
-      category: "ios · outdoor utility",
+      category: "ios · outdoors",
       summary:
-        "tactile outdoor gear locker, storage crate organizer, and pack baseweight calculator for ios — paired with a next.js backend and ai vision receipt scanner powered by vercel ai gateway.",
-      metrics: "swift 6 · ai receipt parsing",
-      stack: ["swiftui", "next.js", "ai gateway", "sign in with apple"],
+        "ios gear locker for hiking and camping. track storage crates, pack baseweights, and scan gear receipts straight into your inventory.",
+      metrics: "ios + next.js",
+      stack: ["swiftui", "next.js", "ai gateway", "apple auth"],
+      logoDark: "/logos/kitcrate-dark.png",
+      logoLight: "/logos/kitcrate-light.png",
       href: "https://www.kitcrate.app",
-      repoUrl: "https://github.com/ethanimooney/kitcrate",
+      hrefLabel: "kitcrate.app",
     },
     {
       id: "olive",
       index: "03",
       title: "olive",
       year: "2026",
-      category: "web & ios · calendar tool",
+      category: "web & ios · calendar",
       summary:
-        "converts nurse schedule screenshots into rfc 5545 .ics files for one-tap apple calendar import, with gemini vision shift parsing, all-day defaults, and interactive pre-export editing.",
-      metrics: "web + ios · one-tap .ics",
-      stack: ["next.js", "typescript", "gemini vision", "swiftui"],
+        "turns nurse schedule screenshots into apple calendar events. upload a screenshot, check the shifts, and add them in one tap.",
+      metrics: "web + ios",
+      stack: ["next.js", "typescript", "gemini", "swiftui"],
+      logoDark: "/logos/olive-dark.svg",
+      logoLight: "/logos/olive-light.svg",
       href: "https://www.olivecal.app",
-      repoUrl: "https://github.com/ethanimooney/olive",
+      hrefLabel: "olivecal.app",
     },
   ] satisfies WorkItem[],
-  labs: [
-    {
-      id: "g1-grid",
-      title: "g1-grid",
-      status: "oss",
-      summary:
-        "swiss geometric svg mark generator and optical-balance grid inspector for browser and figma.",
-      tech: "svg · typescript",
-      href: "https://github.com/eim-studio",
-    },
-    {
-      id: "quiet-diff",
-      title: "quiet-diff",
-      status: "shipped",
-      summary:
-        "minimalist terminal and web viewer for structural json and lockfile diffs without visual clutter.",
-      tech: "cli · web",
-      href: "https://github.com/eim-studio",
-    },
-    {
-      id: "edge-bench",
-      title: "edge-bench",
-      status: "prototype",
-      summary:
-        "multi-region ttfb and cold-start profiler comparing serverless and edge runtimes in real time.",
-      tech: "edge · telemetry",
-      href: "https://github.com/eim-studio",
-    },
-    {
-      id: "mono-notes",
-      title: "mono-notes",
-      status: "shipped",
-      summary:
-        "offline-first scratchpad with markdown tables, keyboard command palette, and instant local export.",
-      tech: "local-first · pwa",
-      href: "https://github.com/eim-studio",
-    },
-  ] satisfies LabItem[],
   about: {
-    lead: "eim studio is an independent design and engineering practice based in seattle.",
-    body: "we partner with founders and product teams to ship focused web applications, developer tools, and design systems. no agency layers, no bloated roadmaps — just direct collaboration from first sketch to production deploy.",
+    lead: "eim studio is an independent software studio in seattle.",
+    body: "we design and build our own ios and web apps, and take on the occasional client project when the fit is right. most of the work sits between everyday utility software, clean interfaces, and reliable backends.",
     principles: [
       {
         index: "01",
-        title: "speed as a feature",
+        title: "keep it fast",
         detail:
-          "fast load times, crisp transitions, and zero layout shift are baseline craft, not polish.",
+          "pages should load right away and interactions shouldn't lag. less javascript, fewer moving parts.",
       },
       {
         index: "02",
-        title: "calm by default",
+        title: "keep it quiet",
         detail:
-          "clear typography, restrained color, and purposeful density over loud visual noise.",
+          "clear type, high contrast, and room to breathe instead of clutter competing for attention.",
       },
       {
         index: "03",
-        title: "end-to-end ownership",
+        title: "build the whole thing",
         detail:
-          "brand systems, interface design, frontend architecture, and production infrastructure under one roof.",
+          "design, frontend, ios, and backend built together instead of split across handoffs.",
       },
     ],
     capabilities: [
-      "fast web apps",
+      "web apps",
+      "ios apps",
       "developer tools",
-      "calm interfaces",
       "design systems",
-      "brand & identity",
-      "edge infrastructure",
+      "apis & backends",
     ],
   },
 } as const;
