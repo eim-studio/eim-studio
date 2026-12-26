@@ -27,11 +27,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eim.studio"),
   title: "eim studio — software",
   description:
-    "an independent studio crafting fast web apps, developer tools, and calm interfaces — designed and engineered from first principles.",
+    "independent software studio in seattle making fast web apps, native ios tools, and quiet interfaces.",
   openGraph: {
     title: "eim studio — software",
     description:
-      "an independent studio crafting fast web apps, developer tools, and calm interfaces — designed and engineered from first principles.",
+      "independent software studio in seattle making fast web apps, native ios tools, and quiet interfaces.",
     url: "https://eim.studio",
     siteName: "eim studio",
     type: "website",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "eim studio — software",
     description:
-      "an independent studio crafting fast web apps, developer tools, and calm interfaces.",
+      "independent software studio in seattle making fast web apps, native ios tools, and quiet interfaces.",
   },
 };
 

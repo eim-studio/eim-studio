@@ -10,10 +10,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className='sticky top-4 z-40 mx-auto w-full max-w-5xl px-4 sm:px-6'>
+    <header className='sticky top-0 z-40 w-full bg-canvas/85 backdrop-blur-md'>
       <nav
         aria-label='primary'
-        className='flex items-center justify-between rounded-2xl border border-line bg-elevated/85 px-4 py-3 backdrop-blur-md sm:px-5'>
+        className='mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6'>
         <a
           href='#top'
           aria-label='eim studio home'
@@ -21,7 +21,7 @@ export function Navbar() {
           <WordmarkFootnote variant='split' className='text-lg sm:text-[19px]' />
         </a>
 
-        <div className='hidden items-center gap-6 md:flex'>
+        <div className='hidden items-center gap-7 md:flex'>
           {studio.nav.map((item) => (
             <a
               key={item.href}
@@ -55,8 +55,8 @@ export function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className='mt-2 rounded-2xl border border-line bg-elevated/95 p-4 backdrop-blur-md md:hidden'>
-          <div className='flex flex-col gap-3'>
+        <div className='bg-canvas px-4 py-4 md:hidden'>
+          <div className='mx-auto flex max-w-5xl flex-col gap-3'>
             {studio.nav.map((item) => (
               <a
                 key={item.href}

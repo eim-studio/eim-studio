@@ -96,3 +96,19 @@ body {
   background-color: var(--color-coral);
   color: var(--color-white);
 }
+
+.theme-only-dark {
+  display: block;
+}
+
+.theme-only-light {
+  display: none;
+}
+
+[data-theme="light"] .theme-only-dark {
+  display: none;
+}
+
+[data-theme="light"] .theme-only-light {
+  display: block;
+}
